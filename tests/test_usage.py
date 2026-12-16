@@ -8,9 +8,9 @@ import logging
 
 import httpx
 import pytest
+from valxel.telemetry import JsonFormatter
 
 from knowledge import usage
-from knowledge.telemetry import JsonFormatter
 
 from .conftest import Live
 

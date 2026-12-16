@@ -10,8 +10,7 @@ import urllib.error
 import urllib.request
 
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
-
-from knowledge import telemetry
+from valxel import telemetry
 
 from .conftest import Live
 

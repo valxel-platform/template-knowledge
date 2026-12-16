@@ -16,7 +16,7 @@ Two names say which client called:
 
 - `client` is the OAuth client the caller's token was issued to (azp or client_id): which
   registered application, e.g. care-desk or claude-ai. Never the person (`sub`); who did what to
-  which records is the audit trail's job (audit.py), which is kept and read under stricter rules.
+  which records is the audit trail's job (valxel.audit), which is kept and read under stricter rules.
 - `app` is the calling software as it names itself: the clientInfo every request carries in the
   stateless protocol (`_meta["io.modelcontextprotocol/clientInfo"]`, 2026-07-28 on), or that an
   older client's `initialize` sends; failing both, the first product in its User-Agent

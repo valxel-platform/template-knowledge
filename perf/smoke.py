@@ -21,9 +21,9 @@ from typing import Any
 import anyio
 import uvicorn
 from mcp.server.auth.provider import AccessToken
+from valxel.audit import Auditor, MemorySink
 
 from knowledge.app import create_app
-from knowledge.audit import Auditor, MemorySink
 from knowledge.settings import Settings
 from knowledge.store import MemoryStore
 

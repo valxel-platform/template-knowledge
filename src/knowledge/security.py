@@ -1,7 +1,7 @@
 """Who may call which tool, how often, and the audit trail.
 
 Every tool declares the scope it needs with @guarded. The decorator checks the caller's OAuth
-token, applies the caller's rate limit, publishes one audit record per call (audit.py: who,
+token, applies the caller's rate limit, publishes one audit record per call (valxel.audit: who,
 which tool, which records, the outcome) and records its usage (usage.py: which client and app,
 which tool, how long, how it went; no person in it). Argument values are
 never recorded (they may hold PHI); record ids are.
@@ -24,9 +24,9 @@ import anyio
 from mcp.server.auth.middleware.auth_context import get_access_token
 from mcp.server.auth.provider import AccessToken
 from mcp.server.mcpserver.exceptions import ToolError
+from valxel.audit import Actor, Auditor, AuditUnavailable
 
 from . import usage
-from .audit import Actor, Auditor, AuditUnavailable
 
 P = ParamSpec("P")
 R = TypeVar("R")

@@ -8,6 +8,8 @@ COPY --from=ghcr.io/astral-sh/uv:0.11.32@sha256:df4cae8f3a96d175e2e5f992e5975500
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never UV_PYTHON=/usr/local/bin/python3
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
+# git: uv fetches the platform library (valxel-py) at the commit uv.lock pins. Build stage only.
+RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
 RUN uv sync --locked --no-dev --no-install-project
 COPY src src
 COPY README.md ./
