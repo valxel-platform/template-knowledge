@@ -8,8 +8,7 @@ import json
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
-
-from knowledge import cohorts, events
+from valxel import cohorts, events
 
 KEY = "acme.acme-feat-1.triage"
 HERE = Path(__file__).resolve().parents[1] / "contracts" / "events"

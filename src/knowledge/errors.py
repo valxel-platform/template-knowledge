@@ -1,3 +1,5 @@
+# Managed by the Valxel SDLC (config/repos.yaml roles.<role>.managed_files): every copy is kept exact.
+# Change it in valxel-platform/agentic-sdlc, not here.
 """Error reports to Sentry, and trace ids on responses.
 
 Every HTTP response carries a W3C `traceresponse` header (`00-<trace id>-<span id>-01`). The web
@@ -20,8 +22,10 @@ import os
 from typing import Any, cast
 
 from opentelemetry import trace
+from valxel.telemetry import trace_ids
 
 from .component import COMPONENT
+from .settings import Settings
 
 HEADER = b"traceresponse"
 
@@ -82,10 +86,14 @@ def scrub(event: dict[str, Any], hint: Any = None) -> dict[str, Any]:
     if isinstance(logentry, dict):
         event["logentry"] = {"message": logentry.get("message")}
     event.pop("message", None)
-    value = trace_response()
-    if value:
-        event.setdefault("tags", {})["trace_id"] = value[3:35]
+    trace_id, _ = trace_ids()
+    if trace_id:
+        event.setdefault("tags", {})["trace_id"] = trace_id
     return event
+
+
+def _prefix() -> str:
+    return str(Settings.model_config.get("env_prefix") or "")
 
 
 def start_errors(environ: dict[str, str] | None = None) -> bool:
@@ -98,12 +106,12 @@ def start_errors(environ: dict[str, str] | None = None) -> bool:
 
     sentry_sdk.init(
         dsn=dsn,
-        environment=env.get("ENVIRONMENT") or "local",
+        environment=env.get("ENVIRONMENT") or env.get(_prefix() + "ENVIRONMENT") or "local",
         release=env.get("SENTRY_RELEASE") or None,
         send_default_pii=False,
         include_local_variables=False,
         max_request_body_size="never",
-        # Traces go through OpenTelemetry (telemetry.py); Sentry only takes errors.
+        # Traces go through OpenTelemetry (valxel.telemetry); Sentry only takes errors.
         traces_sample_rate=None,
         before_send=cast(Any, scrub),
         before_breadcrumb=lambda crumb, hint: None,
@@ -111,3 +119,13 @@ def start_errors(environ: dict[str, str] | None = None) -> bool:
     # Every report names its component, so the SDLC tool routes its issues to it.
     sentry_sdk.set_tag("component", COMPONENT)
     return True
+
+
+def flush() -> None:
+    """Send what's queued, before a job's process ends with its run."""
+    try:
+        import sentry_sdk
+
+        sentry_sdk.flush(timeout=5)
+    except ImportError:  # pragma: no cover - sentry-sdk is a dependency
+        pass

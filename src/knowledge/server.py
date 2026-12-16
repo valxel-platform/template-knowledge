@@ -23,9 +23,9 @@ from mcp.server.auth.settings import AuthSettings
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import BaseModel, Field
+from valxel.audit import Auditor, make_sink
 
 from . import flags
-from .audit import Auditor, make_sink
 from .config import Config
 from .ingest import LAG_ALERT_S, lag_seconds, not_compacted
 from .models import ModelUnavailable

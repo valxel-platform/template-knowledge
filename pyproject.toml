@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Valxel knowledge template: retrieval over a product's own records as MCP tools, with permission-aware hybrid search, event-driven ingestion and retrieval evals."
 requires-python = ">=3.12"
 dependencies = [
+  "valxel[kafka,metrics,fastapi] @ git+https://github.com/valxel-platform/valxel-py@v0.1.0",
   "mcp>=2.3,<3",
   "httpx>=0.28,<1",
   "uvicorn[standard]>=0.54,<1",
@@ -36,6 +37,9 @@ dev = ["pytest>=9.2", "pytest-cov>=7.1", "ruff>=0.17.4", "mypy>=2.4"]
 [build-system]
 requires = ["hatchling>=1.33.0"]
 build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true  # the platform library, pinned by tag (one version per product)
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/knowledge"]

@@ -78,7 +78,7 @@ def test_the_rate_limiter_forgets_idle_callers() -> None:
 
 
 def test_phi_audit_records_never_travel_in_plain_text() -> None:
-    from knowledge.audit import make_sink
+    from valxel.audit import make_sink
 
     with pytest.raises(RuntimeError, match="must use TLS"):
         make_sink("kafka", bootstrap="kafka:9092", topic="audit.v1", data_class="phi")

@@ -8,8 +8,7 @@ import json
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
-
-from knowledge.audit import Actor, Auditor, MemorySink
+from valxel.audit import Actor, Auditor, MemorySink
 
 SCHEMA = Path(__file__).resolve().parents[1] / "contracts" / "audit" / "valxel.audit.v1.schema.json"
 

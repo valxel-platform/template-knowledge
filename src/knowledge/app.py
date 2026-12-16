@@ -13,8 +13,9 @@ from mcp.server.transport_security import TransportSecuritySettings
 from prometheus_client.core import GaugeMetricFamily
 from starlette.requests import Request
 from starlette.responses import JSONResponse
+from valxel import cohorts, events, telemetry
 
-from . import cohorts, errors, events, flags, http_metrics, management, telemetry, usage
+from . import errors, flags, http_metrics, management, usage
 from .config import Config, load
 from .contracts import Contracts
 from .ingest import Ingestor, Worker, lag_seconds

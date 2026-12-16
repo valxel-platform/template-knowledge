@@ -102,7 +102,7 @@ numbers. Bars are starting values: tighten them, never loosen.
 
 The Valxel MCP server template's conventions hold here unchanged: every tool is read-only
 (`readOnlyHint`), declares its scope (`knowledge:read`), is rate-limited per caller, traced
-(OpenTelemetry), counted (`usage.py`) and audited (`audit.py`). The audit record names the caller
+(OpenTelemetry), counted (`usage.py`) and audited (`valxel.audit`). The audit record names the caller
 and the `source_id`s returned. The question itself is recorded only as `question_sha256`, so a
 search can be matched to a later complaint without the audit trail holding PHI. Results say what to
 do next and never echo the question.
